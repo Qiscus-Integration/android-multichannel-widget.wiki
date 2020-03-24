@@ -1,8 +1,13 @@
-# Android Multichannel-widget
+# Multichannel Widget Mobile
 
-This is unofficial sdk for implement [Qiscus multichannel](https://www.qiscus.com/customer-service-chat) to your android apps. Your apps must using androidx and requires minimum Android API 16 (Jelly Bean).
+This is comunity support for sdk implement [Qiscus multichannel](https://www.qiscus.com/customer-service-chat) to your apps. 
+
+* For Android your apps must using androidx and requires minimum Android API 16 (Jelly Bean).
+* iOS minimum version iOS 11.
 
 ## Install
+
+### Android 
 First, you need to add URL reference in your .gradle project.
 
  ```
@@ -26,6 +31,12 @@ dependencies {
 }
 ```
 
+### iOS
+
+Podfile
+```
+Pod 'MultichannelWidget'
+```
 
 ## Setup
 
