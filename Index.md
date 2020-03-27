@@ -80,8 +80,55 @@ Start chatting can be done in single method, here is how you can do that
 MultichannelWidget.instance.initiateChat(context, name, userId, avatar, extras, userProperties)
 ```
 
+## Push Notification
+### Android
+
+first you need setup Firebase Cloud Messaging in your android App. You need register your server key to Qiscus Multichannel. For now, we can help you to add this to multichannel, just create ticket to Qiscus [support](https://support.qiscus.com/hc/en-us/requests/new) and send your server key and app id.
+
+In your app, you need to register FCM token to notify Qiscus Multichannel. For example
+
+```
+class FirebaseServices : FirebaseMessagingService() {
+
+    override fun onNewToken(p0: String) {
+        super.onNewToken(p0)
+
+        MultichannelWidget.instance.registerDeviceToken(p0)
+    }
+}
+```
+
+to handle incoming message from Qiscus Multichannel you can do this
+
+```
+override fun onMessageReceived(message: RemoteMessage) {
+    super.onMessageReceived(message)
+
+    if (MultichannelWidget.instance.isMultichannelMessage(message)) {
+        return
+    }
+}
+
+```
+
+By default, Multichannel widget just show notification. If you need more than that or you want to custom your notification. You can do that in config before init
+
+```
+val configMultichannel: MultichannelWidgetConfig =
+            MultichannelWidgetConfig.setEnableLog(BuildConfig.DEBUG)
+                .setNotificationListener(object : MultichannelNotificationListener {
+                    override fun handleMultichannelListener(
+                        context: Context?,
+                        qiscusComment: QiscusComment?
+                    ) {
+                        //do something here
+                    }
+
+                })
+```
 
 ## Troubleshoot
+### Android
 If you facing error like this
 
 ```
