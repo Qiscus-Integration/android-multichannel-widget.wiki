@@ -39,15 +39,17 @@ Pod 'MultichannelWidget'
 ```
 
 ## Setup
+In this part you will need Qiscus Multichannel AppId. You can get the AppId [here](https://multichannel.qiscus.com/).
+### Android
 
-First, initialize Multichannle in your application class. In this part you will need Qiscus Multichannel AppId. You can get the AppId [here](https://multichannel.qiscus.com/).
+First, initialize Multichannel in your application class. 
 
  ```
 /**
 * appId (required) : your qiscus multichannel appid 
 */
 
-MultichannelWidget.init(this, appId)
+MultichannelWidget.setup(this, appId)
 ```
 
 If you need some custom configuration like logging, notification, you can using this method
@@ -61,10 +63,21 @@ val config = MultichannelWidgetConfig
                 .setEnableLog(true)
                 .setNotificationListener(null)
 
-MultichannelWidget.init(this, appId, config)
+MultichannelWidget.setup(this, appId, config)
+```
+
+### iOS
+
+```
+/*
+appId (required) = Your multichannel appid 
+*/
+MultichannelWidget.setup(appID: appid)
 ```
 
 ## Initiate chat
+
+### Android
 
 Start chatting can be done in single method, here is how you can do that
 
@@ -78,6 +91,18 @@ Start chatting can be done in single method, here is how you can do that
 * userProperties (optional) : user properties for multichannel (Map)
 */
 MultichannelWidget.instance.initiateChat(context, name, userId, avatar, extras, userProperties)
+```
+### iOS
+
+```
+/*
+ context (required) : context activity
+ nama (required) : username
+ userid (required) : userId from user
+*/
+MultichannelWidget.shared.initiateChat(userId: userId, username: username, callback: { target in
+            self.navigationController?.pushViewController(target, animated: true)
+        })
 ```
 
 ## Push Notification
