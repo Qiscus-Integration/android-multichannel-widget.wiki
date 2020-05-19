@@ -27,7 +27,7 @@ Then in your app build.gradle you need add this.
 ```
 dependencies {
     ...
-    implementation ('com.qiscus.integrations:multichannel-widget:0.0.4')
+    implementation ('com.qiscus.integrations:multichannel-widget:0.0.5')
 }
 ```
 
@@ -61,6 +61,7 @@ If you need some custom configuration like logging, notification, you can using 
 */
 val config = MultichannelWidgetConfig
                 .setEnableLog(true)
+                .setEnableNotification(false) //default true
                 .setNotificationListener(null)
 
 MultichannelWidget.setup(this, appId, config)
