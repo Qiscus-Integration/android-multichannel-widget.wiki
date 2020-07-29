@@ -27,7 +27,7 @@ Then in your app build.gradle you need add this.
 ```
 dependencies {
     ...
-    implementation ('com.qiscus.integrations:multichannel-widget:0.0.5')
+    implementation ('com.qiscus.integrations:multichannel-widget:0.0.8')
 }
 ```
 
