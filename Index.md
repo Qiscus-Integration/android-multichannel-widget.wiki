@@ -63,6 +63,8 @@ val config = MultichannelWidgetConfig
                 .setEnableLog(true)
                 .setEnableNotification(false) //default true
                 .setNotificationListener(null)
+                .setRoomTitle("Custom Room Title") // default room name
+                .setRoomSubtitle("Custom Room Subtitle") // default member list
 
 MultichannelWidget.setup(this, appId, config)
 ```
